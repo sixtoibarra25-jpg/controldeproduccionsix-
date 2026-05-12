@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>control de produccion</title>
+    <link rel="stylesheet" href="css/style.css">
+
+</head>
+  <header><h1> CONTROL DE PRODUCCION</h1></header>
+<body>
+    <main>
+       <script>
+            let nombre = prompt("Ingrese el nombre del operario:");
+            let   codigoProducto = prompt(
+                "Ingrese el tipo de producto:\n" +
+                "A = Componente A\n" + "B = Componente B\n" +"C = Componente C" );
+            let producto = "";
+            let costoUnitario = 0;
+            let totalPiezas = 0;
+            let piezasDia;
+            let continuar = "si";
+            let dia = 1;
+            
+            switch(codigoProducto){
+
+                case "A":
+                    producto = "Componente A";
+                    costoUnitario = 5000;
+                    break;
+
+                case "B":
+                    producto = "Componente B";
+                    costoUnitario = 7000;
+                    break;
+
+                case "C":
+                    producto = "Componente C";
+                    costoUnitario = 10000;
+                    break;
+
+                default:
+                    producto = "Producto no válido";
+                    costoUnitario = 0;
+            }
+
+
+           
+
+            document.write("<div class='resultado'>");
+
+            document.write("<h2>Producción por Día</h2>");
+
+            do{
+
+                piezasDia = parseInt(
+                    prompt("Digite piezas producidas del día " + dia)
+                );
+
+                totalPiezas = totalPiezas + piezasDia;
+
+                document.write(
+                    "Día " + dia + ": " +
+                    piezasDia + " piezas<br>"
+                );
+
+                continuar = prompt(
+                    "¿Desea registrar otro día? (si/no)"
+                ).toLowerCase();
+
+                dia++;
+
+            }while(continuar == "si");
+
+            let rendimiento = "";
+            let claseColor = "";
+
+            if(totalPiezas < 50){
+
+                rendimiento = "Bajo rendimiento";
+                claseColor = "bajo";
+
+            }else if(totalPiezas >= 50 && totalPiezas <= 100){
+
+                rendimiento = "Rendimiento aceptable";
+                claseColor = "aceptable";
+
+            }else{
+
+                rendimiento = "Rendimiento excelente";
+                claseColor = "excelente";
+            }
+
+            let costoTotal;
+
+            costoTotal = totalPiezas * costoUnitario;
+
+        </script>
+
+        <div class="resultado">
+
+            <script>
+
+                document.write("<h2>Resultados Finales</h2>");
+                document.write("Nombre del operario: " +nombre + "<br>");
+
+                document.write("Tipo de producto: " +producto + "<br>");
+
+                document.write ("Total de piezas producidas: " +totalPiezas + "<br>");
+
+                document.write("Costo unitario: $" +costoUnitario + "<br>");
+
+                document.write("Costo total de producción: $" +costoTotal + "<br>");
+
+                document.write("Nivel de rendimiento: " +"<span class='" + claseColor + "'>" +rendimiento +"</span>");
+
+                document.write("</div>");
+
+            </script>
+</main>
+</body>
+</html>
